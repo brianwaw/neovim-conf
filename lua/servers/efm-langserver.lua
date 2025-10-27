@@ -26,6 +26,7 @@ return function(lspconfig, capabilities, on_attach)
 	local cpplint = require("efmls-configs.linters.cpplint") -- c/cpp linter
 	local clangformat = require("efmls-configs.formatters.clang_format") -- c/cpp formatter
 	local solhint = require("efmls-configs.linters.solhint") -- solidity linter
+	
 
 	lspconfig.efm.setup({
 		on_attach = on_attach,
@@ -47,6 +48,7 @@ return function(lspconfig, capabilities, on_attach)
 			"sh",
 			"solidity",
 			"svelte",
+			"djangohtml",
 			"typescript",
 			"typescriptreact",
 			"vue",
@@ -77,6 +79,9 @@ return function(lspconfig, capabilities, on_attach)
 				sh = { shellcheck, shfmt },
 				solidity = { solhint, prettier_d },
 				svelte = { eslint_d, prettier_d },
+			    djangohtml = {
+                    { formatCommand = "djlint -", formatStdin = true }
+                },
 				typescript = { eslint_d, prettier_d },
 				typescriptreact = { eslint_d, prettier_d },
 				vue = { eslint_d, prettier_d },
